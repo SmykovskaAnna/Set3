@@ -1,0 +1,23 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="black">#FF000000</color>
+    <color name="white">#FFFFFFFF</color>
+
+    <color name="colorBg">#1C1C1E</color>
+    <color name="colorDisplay">#2C2C2E</color>
+
+    <color name="colorDigit">#4CAF50</color>
+    <color name="colorDigitPressed">#81C784</color>
+
+    <color name="colorOperator">#A5D65A</color>
+    <color name="colorOperatorPressed">#C8EF8A</color>
+
+    <color name="colorClear">#2E7D32</color>
+    <color name="colorClearPressed">#43A047</color>
+
+    <color name="colorSpecial">#00695C</color>
+    <color name="colorSpecialPressed">#00897B</color>
+
+    <color name="colorMode">#1565C0</color>
+    <color name="colorModePressed">#1976D2</color>
+</resources>

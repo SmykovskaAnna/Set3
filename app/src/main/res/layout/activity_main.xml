@@ -1,0 +1,345 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/colorBg"
+    android:orientation="vertical"
+    android:padding="12dp"
+    tools:context=".MainActivity">
+
+    <!-- ── Display card ── -->
+    <com.google.android.material.card.MaterialCardView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginBottom="8dp"
+        app:cardBackgroundColor="@color/colorDisplay"
+        app:cardCornerRadius="20dp"
+        app:cardElevation="0dp">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingEnd="20dp"
+            android:paddingTop="14dp"
+            android:paddingBottom="14dp">
+
+            <!-- Expression line: visible only in EXP mode -->
+            <TextView
+                android:id="@+id/expressionText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="start"
+                android:gravity="end"
+                android:maxLines="1"
+                android:textColor="#99FFFFFF"
+                android:textSize="16sp"
+                android:visibility="gone" />
+
+            <!-- Main number display -->
+            <TextView
+                android:id="@+id/displayText"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:ellipsize="start"
+                android:fontFamily="sans-serif-light"
+                android:gravity="end"
+                android:maxLines="1"
+                android:text="0"
+                android:textColor="@color/white"
+                android:textSize="52sp" />
+        </LinearLayout>
+    </com.google.android.material.card.MaterialCardView>
+
+    <!-- ── HIST  ·····  SEQ/EXP row ── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <Button
+            android:id="@+id/btnHist"
+            style="@style/CalcButtonSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:layout_marginEnd="8dp"
+            android:backgroundTint="@color/btn_mode_tint"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="HIST" />
+
+        <Button
+            android:id="@+id/btnMode"
+            style="@style/CalcButtonSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:backgroundTint="@color/btn_mode_tint"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="SEQ" />
+
+        <Space
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_weight="1" />
+
+        <Button
+            android:id="@+id/btnBackspace"
+            style="@style/CalcButtonSmall"
+            android:layout_width="wrap_content"
+            android:layout_height="36dp"
+            android:backgroundTint="@color/btn_clear_tint"
+            android:paddingStart="16dp"
+            android:paddingEnd="16dp"
+            android:text="⌫" />
+    </LinearLayout>
+
+    <!-- ── BIN / OCT / HEX row (Part 2.2) ── -->
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginBottom="8dp">
+
+        <Button
+            android:id="@+id/btnBin"
+            style="@style/CalcButtonSmall"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="@color/btn_special_tint"
+            android:text="BIN" />
+
+        <Button
+            android:id="@+id/btnOct"
+            style="@style/CalcButtonSmall"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            android:backgroundTint="@color/btn_special_tint"
+            android:text="OCT" />
+
+        <Button
+            android:id="@+id/btnHex"
+            style="@style/CalcButtonSmall"
+            android:layout_width="0dp"
+            android:layout_height="40dp"
+            android:layout_weight="1"
+            android:layout_marginStart="4dp"
+            android:backgroundTint="@color/btn_special_tint"
+            android:text="HEX" />
+    </LinearLayout>
+
+    <!-- ── Main button grid: 4 columns × 5 rows ── -->
+    <GridLayout
+        android:id="@+id/buttonGrid"
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1"
+        android:columnCount="4"
+        android:rowCount="5">
+
+        <!-- Row 1: 7  8  9  ÷ -->
+        <Button
+            android:id="@+id/btn7"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_digit_tint"
+            android:text="7" />
+
+        <Button
+            android:id="@+id/btn8"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_digit_tint"
+            android:text="8" />
+
+        <Button
+            android:id="@+id/btn9"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_digit_tint"
+            android:text="9" />
+
+        <Button
+            android:id="@+id/btnDiv"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_operator_tint"
+            android:text="÷" />
+
+        <!-- Row 2: 4  5  6  × -->
+        <Button
+            android:id="@+id/btn4"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_digit_tint"
+            android:text="4" />
+
+        <Button
+            android:id="@+id/btn5"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_digit_tint"
+            android:text="5" />
+
+        <Button
+            android:id="@+id/btn6"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_digit_tint"
+            android:text="6" />
+
+        <Button
+            android:id="@+id/btnMul"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_operator_tint"
+            android:text="×" />
+
+        <!-- Row 3: 1  2  3  − -->
+        <Button
+            android:id="@+id/btn1"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_digit_tint"
+            android:text="1" />
+
+        <Button
+            android:id="@+id/btn2"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_digit_tint"
+            android:text="2" />
+
+        <Button
+            android:id="@+id/btn3"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_digit_tint"
+            android:text="3" />
+
+        <Button
+            android:id="@+id/btnSub"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_operator_tint"
+            android:text="−" />
+
+        <!-- Row 4: 0  num  C  + -->
+        <Button
+            android:id="@+id/btn0"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_digit_tint"
+            android:text="0" />
+
+        <Button
+            android:id="@+id/btnPow"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_operator_tint"
+            android:text="num" />
+
+        <Button
+            android:id="@+id/btnClear"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_clear_tint"
+            android:text="C" />
+
+        <Button
+            android:id="@+id/btnAdd"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_operator_tint"
+            android:text="+" />
+
+        <!-- Row 5: = (full width) -->
+        <Button
+            android:id="@+id/btnEq"
+            style="@style/CalcButton"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_columnSpan="4"
+            android:layout_columnWeight="1"
+            android:layout_margin="4dp"
+            android:layout_rowWeight="1"
+            android:backgroundTint="@color/btn_operator_tint"
+            android:text="="
+            android:textSize="24sp" />
+
+    </GridLayout>
+</LinearLayout>
